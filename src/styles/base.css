@@ -75,6 +75,7 @@ a:hover:not(.btn) { border-bottom-color: currentColor; }
 .t-body, p {
   font-size: var(--fs-body); line-height: var(--lh-body);
   font-weight: 400; color: var(--fg-body); margin: 0;
+  text-wrap: pretty; /* evita palavra sozinha na última linha */
 }
 .t-body-sm { font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); font-weight: 400; }
 .t-caption  { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 500; color: var(--fg-meta); }

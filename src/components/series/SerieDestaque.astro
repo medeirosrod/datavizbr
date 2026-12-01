@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OutrasSeries from './OutrasSeries.astro';
+import CapaSerie from './CapaSerie.astro';
 import { SITE } from '../../consts';
 
 interface Props {
@@ -28,11 +29,11 @@ const assunto = encodeURIComponent(`Dado para a série ${serie.data.titulo}`);
           <h1>{primeira} {resto.length > 0 && <em>{resto.join(' ')}</em>}</h1>
           <p class="apoio-mono lead">{serie.data.descricao}</p>
         </div>
-        {serie.data.capa && (
-          <figure class="capa">
-            <Image src={serie.data.capa} alt={`Capa da série ${serie.data.titulo}`} width={1200} loading="eager" />
-          </figure>
-        )}
+        <figure class="capa">
+          <CapaSerie id={serie.id} rotulo="Mapa do Brasil em blocos, um por estado, com os nove estados do Nordeste acesos.">
+            {serie.data.capa && <Image src={serie.data.capa} alt={`Capa da série ${serie.data.titulo}`} width={1200} loading="eager" />}
+          </CapaSerie>
+        </figure>
       </div>
 
       <ol class="caps" aria-label="Capítulos">

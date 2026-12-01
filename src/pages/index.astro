@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Parede from '../components/Parede.astro';
+import CapaSerie from '../components/series/CapaSerie.astro';
 import Destaque from '../components/Destaque.astro';
 import Selo from '../components/Selo.astro';
 import Azulejo from '../components/Azulejo.astro';
@@ -116,14 +117,15 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
       <p class="estado mono" data-estado aria-live="polite" hidden></p>
 
       <div class="parede-area">
+        <a class="pular-parede" href="#destaques">Pular a parede</a>
         <Parede posts={emOrdem} autores={nomes} />
-        <p class="convite">Os dois últimos blocos esperam o próximo texto. <a href="/sobre/escrever">Como escrever</a></p>
+        <p class="convite">Os dois últimos blocos esperam o próximo texto. <a href="/sobre/escrever">Como escrever</a><span class="setas">Setas percorrem a parede.</span></p>
       </div>
     </div>
   </header>
 
   <!-- ═════ EM DESTAQUE ═════ -->
-  <section class="bloco destaque-bloco">
+  <section class="bloco destaque-bloco" id="destaques" tabindex="-1">
     <div class="container">
       <Destaque posts={destaques} />
     </div>
@@ -220,7 +222,9 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
     <div class="container faixa-grid">
       {serie && (
         <a class="serie" href={`/series/${serie.id}`}>
-          {serie.data.capa && <Image src={serie.data.capa} alt="" width={1200} />}
+          <CapaSerie id={serie.id}>
+            {serie.data.capa && <Image src={serie.data.capa} alt="" width={1200} />}
+          </CapaSerie>
           <span class="serie-corpo">
             <strong>{serie.data.titulo}</strong>
             <span>{serie.data.status === 'encerrada' ? 'Série encerrada' : 'Série em andamento'}, {partes} {partes === 1 ? 'capítulo' : 'capítulos'}.</span>
@@ -291,6 +295,15 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
   .estado { color: rgba(255,255,255,.7); margin: 0 0 14px; }
   .estado :global(button) { color: var(--lc-peach); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0; font: inherit; cursor: pointer; margin-left: 10px; }
   .parede-area { position: relative; padding-bottom: 40px; }
+  .pular-parede {
+    position: absolute; top: 8px; left: 8px; z-index: 5; padding: 10px 16px; border-radius: 3px; border-bottom: 0;
+    background: #fbf7ff; color: var(--lc-dusk); font-size: 14px; font-weight: 600;
+  }
+  .pular-parede:hover { color: var(--lc-dusk); }
+  .pular-parede:focus-visible { outline: 2px solid var(--dvb-orange); outline-offset: 2px; }
+  .pular-parede:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .setas { display: none; margin-left: 16px; color: #fff; }
+  :global(.parede-area:has(.ab:focus-visible)) .setas { display: inline; }
   .convite { margin-top: 20px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.66); }
   .convite a { color: var(--lc-peach); }
 
@@ -299,7 +312,8 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
   .apoio-escuro { font-family: var(--font-mono); font-size: 17px; line-height: 1.55; letter-spacing: -.2px; color: rgba(255,255,255,.74); max-width: 52ch; }
 
   /* ── Destaque ── */
-  .destaque-bloco { padding-block: var(--space-40) var(--space-32); }
+  .destaque-bloco { padding-block: var(--space-40) var(--space-32); scroll-margin-top: 60px; }
+  .destaque-bloco:focus { outline: none; }
 
   /* ── Acervo ── */
   .acervo { background: var(--lc-cal-shade); }
@@ -375,7 +389,7 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
   .faixa-grid { display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 72px; align-items: center; }
   .serie { display: block; background: #fbf7ff; border-radius: 3px; overflow: hidden; box-shadow: 0 40px 60px -30px rgba(0,0,0,.7); border-bottom: 0; transition: transform 240ms var(--ease-out); }
   .serie:hover { transform: translateY(-4px); }
-  .serie img { width: 100%; height: 330px; object-fit: cover; }
+  .serie img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
   .serie-corpo { display: block; padding: 20px 24px 24px; font-size: 14.5px; color: var(--dvb-ink-3); }
   .serie-corpo strong { display: block; font-family: var(--font-display); font-size: 28px; letter-spacing: -.21px; color: var(--dvb-ink); margin-bottom: 6px; }
   .eixo h2 { font-size: 56px; line-height: 1; letter-spacing: -.6px; color: #fbf7ff; margin-bottom: 18px; text-wrap: balance; }
@@ -392,6 +406,7 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
     .novo { max-width: 560px; }
     .paineis { grid-template-columns: 1fr 1fr; }
     .faixa-grid { grid-template-columns: 1fr; gap: 48px; }
+    .serie { max-width: 600px; }
     .gente-grid { grid-template-columns: 1fr; gap: 48px; }
   }
 
@@ -415,11 +430,13 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
     .serie-linha { grid-template-columns: minmax(0, 1fr); padding: 16px; }
     .serie-linha-recente { justify-self: start; text-align: left; }
     .parede-area { padding-bottom: 28px; }
+    .estado :global(button) { padding-block: 12px; border: 0; text-decoration: underline; text-underline-offset: 3px; }
     .convite { margin-top: 14px; }
     .destaque-bloco { padding-block: 52px; }
     .acervo-topo { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 26px; }
     .apoio-claro { text-align: left; font-size: 15px; }
     .acervo h2, .recentes h2 { font-size: 36px; }
+    .link-arquivo { display: inline-block; padding-block: 11px; border: 0; text-decoration: underline; text-underline-offset: 4px; }
     .paineis { gap: 12px; }
     .painel-corpo { padding: 14px 14px 16px; }
     .painel-n { font-size: 44px; }
@@ -436,7 +453,6 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
     .linha .secao-nome, .linha .mini { display: none; }
     .linha:hover { background: none; padding-inline: 0; margin-inline: 0; }
     .faixa { padding: 52px 0; }
-    .serie img { height: 200px; }
     .eixo h2 { font-size: 40px; letter-spacing: -.42px; }
     .campo { flex-direction: column; }
   }
@@ -492,20 +508,61 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
     });
     parede.addEventListener('pointerleave', () => { if (!celular.matches) esconder(); });
     parede.addEventListener('focusin', (e) => {
-      if (celular.matches) return;
-      const el = (e.target as Element).closest('.ab:not([data-fechado])');
-      if (el) mostrar(el);
+      const el = (e.target as Element).closest<SVGAElement>('.ab');
+      if (!el) return;
+      if (naRota(el)) marcarParada(gradeDe(el).itens, el);
+      // No toque quem mostra o cartão é o clique; pelo teclado, o foco (em qualquer largura).
+      if (celular.matches && !el.matches(':focus-visible')) return;
+      if (el.matches('[data-fechado]')) esconder();
+      else mostrar(el);
     });
     parede.addEventListener('focusout', (e) => {
       if (!celular.matches && !parede.contains(e.relatedTarget as Node | null)) esconder();
     });
-    // No celular o primeiro toque escolhe a abertura; o segundo abre o texto
+    // No celular o primeiro toque escolhe a abertura; o segundo abre o texto.
+    // Enter no teclado (detail 0) abre direto.
     parede.addEventListener('click', (e) => {
-      if (!celular.matches) return;
+      if (!celular.matches || e.detail === 0) return;
       const el = (e.target as Element).closest('.ab:not([data-fechado])');
       if (el && el !== tocado) { e.preventDefault(); tocado = el; mostrar(el); }
     });
     celular.addEventListener('change', esconder);
+
+    // Teclado: cada parede é uma única parada de Tab, e as setas andam entre as aberturas.
+    const grades = [...parede.querySelectorAll<SVGSVGElement>('.parede-svg')].map((svg) => {
+      svg.setAttribute('aria-label', `${svg.getAttribute('aria-label')}. Use as setas para percorrer.`);
+      return { colunas: Number(svg.dataset.colunas), itens: [...svg.querySelectorAll<SVGAElement>('.ab')] };
+    });
+    const gradeDe = (el: SVGAElement) => grades.find((g) => g.itens.includes(el))!;
+    const naRota = (a: SVGAElement) => !a.classList.contains('fora');
+    function marcarParada(itens: SVGAElement[], parada: SVGAElement | undefined) {
+      itens.forEach((a) => a.setAttribute('tabindex', a === parada ? '0' : '-1'));
+    }
+    const reiniciarParadas = () => grades.forEach(({ itens }) => marcarParada(itens, itens.find(naRota)));
+    reiniciarParadas();
+
+    parede.addEventListener('keydown', (e) => {
+      const el = (e.target as Element).closest<SVGAElement>('.ab');
+      if (!el || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Escape') return esconder();
+      const { itens, colunas } = gradeDe(el);
+      const i = itens.indexOf(el);
+      // Anda de `passo` em `passo` a partir de `de`, pulando o que o filtro apagou.
+      const buscar = (de: number, passo: number) => {
+        for (let j = de; j >= 0 && j < itens.length; j += passo) if (naRota(itens[j])) return itens[j];
+      };
+      const destinos: Record<string, [de: number, passo: number]> = {
+        ArrowRight: [i + 1, 1],
+        ArrowLeft: [i - 1, -1],
+        ArrowDown: [i + colunas, colunas],
+        ArrowUp: [i - colunas, -colunas],
+        Home: [0, 1],
+        End: [itens.length - 1, -1],
+      };
+      if (!(e.key in destinos)) return;
+      e.preventDefault();
+      buscar(...destinos[e.key])?.focus();
+    });
 
     // Filtro por seção ou série
     const pilulas = [...document.querySelectorAll<HTMLButtonElement>('.pil')];
@@ -516,8 +573,8 @@ const partes = serie ? todos.filter((p) => p.data.serie?.id === serie.id).length
       aberturas.forEach((a) => {
         const fora = !!chave && (a as SVGAElement).dataset.f !== chave;
         a.classList.toggle('fora', fora);
-        a.setAttribute('tabindex', fora ? '-1' : '0');
       });
+      reiniciarParadas();
       esconder();
       estado.hidden = !pilula;
       if (pilula) {

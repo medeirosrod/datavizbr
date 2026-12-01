@@ -236,13 +236,13 @@ Cada seção tem um painel de azulejo em duas cores, usado como capa da seção 
 
 Largura de conteúdo de 1200px, com coluna de leitura de 720px nos textos. Espaçamento em base 8px.
 
-- **Topo escuro:** home, seções, autores, séries, arquivo, sobre, newsletter, escrever e 404 abrem com um topo em Dusk, com a navegação dentro dele.
+- **Topo escuro:** home, seções, autores, séries, arquivo, sobre, newsletter, escrever e 404 abrem com um topo em Dusk, com a navegação dentro dele. No celular o botão Newsletter continua na barra (some só abaixo de 350px, onde fica no menu).
 - **Página de texto:** fundo claro do começo ao fim, para a leitura. A navegação fica sobre cal.
 - **Alternância:** depois do topo, o conteúdo alterna cal e cal shade. Uma faixa escura pode voltar no meio da página para um bloco de destaque (autores, série, newsletter).
 
 ### A parede
 - **Desktop:** 20 colunas na home (cerca de 60px cada). Em outras páginas a parede aparece menor: 25 colunas de 48px no arquivo, uma faixa de uma linha na seção.
-- **Celular:** 8 colunas, com rolagem vertical. Nunca rolagem lateral, que esconde a maior parte do acervo.
+- **Celular:** 8 colunas, quase de borda a borda (8px de cada lado, para a abertura chegar a 45px de toque), com rolagem vertical. Nunca rolagem lateral, que esconde a maior parte do acervo.
 - **Ordem:** sempre cronológica, da esquerda para a direita e de cima para baixo. O primeiro bloco de cada ano traz o ano gravado no canto.
 - **Blocos fechados:** os dois últimos blocos ficam fechados, com contorno tracejado, à espera do próximo texto. O mesmo desenho marca capítulo de série ainda não publicado.
 
@@ -261,7 +261,7 @@ Cantos de 3px em blocos, cartões, botões e campos. 6px só em janela modal. C�
 ## Components
 
 ### Parede
-Grade de blocos com uma abertura por texto. Estados de uma abertura: acesa (padrão), apagada (fora do filtro ou da busca), em foco (contorno claro de 2,5px no bloco) e fechada (tracejado com um sinal de mais). Passar o mouse ou focar mostra título, seção (ou série), autor e data; o cartão só aparece nesse momento. No celular, o primeiro toque mostra o cartão e o segundo abre o texto. Toda abertura é alcançável por teclado.
+Grade de blocos com uma abertura por texto. Estados de uma abertura: acesa (padrão), apagada (fora do filtro ou da busca), em foco (contorno claro de 2,5px no bloco) e fechada (tracejado com um sinal de mais). Passar o mouse ou focar mostra título, seção (ou série), autor e data; o cartão só aparece nesse momento. No celular, o primeiro toque mostra o cartão e o segundo abre o texto. Toda abertura é alcançável por teclado: a parede é uma única parada de Tab, as setas percorrem as aberturas (Home e End vão às pontas, Esc fecha o cartão) e o link "Pular a parede" aparece com foco.
 
 ### Topo da home
 Título, contagem do acervo e, ao lado, o texto mais novo (capa, título, série ou seção e data). Abaixo, a frase com os filtros e a parede. Os filtros são as quatro seções mais cada série que é a própria categoria; a soma das contagens fecha com o total do acervo.
@@ -319,7 +319,7 @@ Janela modal sobre a página escurecida. Resultados à esquerda, com o termo mar
 
 ## Motion
 
-- **Um momento orquestrado por página.** Na home, as aberturas acendem em ordem cronológica no carregamento. Nenhum outro bloco anima sozinho ao entrar na tela.
+- **Um momento orquestrado por página.** Na home, as aberturas acendem em ordem cronológica no carregamento, numa sequência de 600ms que não cresce com o acervo. Nenhum outro bloco anima sozinho ao entrar na tela, com uma exceção: no mapa da série Nordeste em dados (um bloco por estado), os nove estados do Nordeste acendem uma vez quando ele aparece, em menos de 3s, e ficam acesos.
 - **Resposta a ações:** filtro, foco, hover e abertura de modal animam em 150 a 250ms, com curva de desaceleração (`cubic-bezier(0.23, 1, 0.32, 1)`).
 - **Um movimento contínuo, no máximo:** a luz por trás da parede da home pode variar de intensidade bem devagar.
 - **Menos movimento:** com `prefers-reduced-motion`, tudo aparece no estado final e o movimento contínuo é desligado.
