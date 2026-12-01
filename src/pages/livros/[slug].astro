@@ -103,15 +103,15 @@ const nomesOrganizadores = nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} 
 
 <style>
   .topo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 72px; align-items: center; padding-block: 64px 80px; }
-  .topo h1 { font-size: clamp(44px, 7vw, 100px); line-height: .92; letter-spacing: -.0126em; color: #fbf7ff; margin: 20px 0 22px; text-wrap: balance; }
+  .topo h1 { font-size: clamp(44px, 7vw, 96px); line-height: .92; letter-spacing: -.0126em; color: #fbf7ff; margin: 20px 0 22px; text-wrap: balance; }
   .lead { color: var(--lc-peach); margin: 0 0 22px; max-width: 40ch; }
-  .org { color: rgba(255,255,255,.66); font-size: 15px; margin: 0 0 22px; }
+  .org { color: rgba(255,255,255,.66); font-size: 14px; margin: 0 0 22px; }
   .org b { color: #fff; font-weight: 600; }
   .sinopse { color: rgba(255,255,255,.8); font-size: 18px; line-height: 1.6; max-width: 58ch; margin: 0 0 30px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .ctas .btn-outline { color: #fbf7ff; }
-  .formatos { font-size: 12.5px; color: rgba(255,255,255,.5); margin: 20px 0 0; }
-  .capa { margin: 0; transform: rotate(3deg); border-radius: 3px; overflow: hidden; box-shadow: 0 50px 70px -34px rgba(0,0,0,.8); transition: transform 400ms var(--ease-spring); }
+  .formatos { font-size: 12px; color: rgba(255,255,255,.5); margin: 20px 0 0; }
+  .capa { margin: 0; transform: rotate(3deg); border-radius: 3px; overflow: hidden; box-shadow: 0 50px 70px -34px var(--lc-shadow-dusk-strong); transition: transform 400ms var(--ease-spring); }
   .capa:hover { transform: rotate(1deg) translateY(-6px); }
   .capa img { display: block; width: 100%; height: auto; }
 
@@ -123,9 +123,9 @@ const nomesOrganizadores = nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} 
   .sumario ol { list-style: none; margin: 0; padding: 0; }
   .sumario li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--lc-hairline); }
   .sumario li:last-child { border-bottom: 1px solid var(--lc-hairline); }
-  .num { font-size: 12.5px; color: var(--lc-ink-orange); }
-  .cap-titulo { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -.4px; color: var(--dvb-ink); }
-  .cap-paginas { font-size: 12.5px; color: var(--fg-meta); }
+  .num { font-size: 12px; color: var(--lc-ink-orange); }
+  .cap-titulo { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; letter-spacing: -.4px; color: var(--dvb-ink); }
+  .cap-paginas { font-size: 12px; color: var(--fg-meta); }
   .conteudo { max-width: 720px; font-size: 19px; line-height: 1.65; color: var(--dvb-ink-2); }
   .conteudo :global(p) { margin-bottom: 24px; }
   .conteudo :global(a) { color: var(--lc-ink-orange); border-bottom: 1px solid currentColor; }
@@ -135,7 +135,7 @@ const nomesOrganizadores = nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} 
     .capa { max-width: 280px; }
   }
   @media (max-width: 760px) {
-    .sinopse { font-size: 16.5px; }
+    .sinopse { font-size: 16px; }
     .galeria :global(.livro-galeria img) { flex-basis: 220px; height: 260px; }
     .pagina { padding-block: 48px 72px; }
     .sumario li { grid-template-columns: 34px minmax(0, 1fr); }

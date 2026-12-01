@@ -132,29 +132,29 @@ const iniciais = (nome: string) => nome.split(' ').filter(Boolean).slice(0, 2).m
   .muro { --cols: var(--cols-d, 12); display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; filter: drop-shadow(0 40px 50px rgba(0,0,0,.55)); }
   .av {
     position: relative; display: grid; place-items: center; aspect-ratio: 1; margin: 1px; border-radius: 2.5px; border-bottom: 0;
-    background: linear-gradient(to bottom, #d0701d, var(--lc-clay)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
+    background: linear-gradient(to bottom, var(--lc-clay-light), var(--lc-clay)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
   }
   .muro li:not(.av-fechado) { animation: acende 520ms var(--ease-out) both; animation-delay: calc(var(--i) * 16ms); }
   .muro li:not(.av-fechado) { position: relative; aspect-ratio: 1; margin: 1px; }
   .muro li > .av { position: absolute; inset: 0; margin: 0; }
   .muro img, .av-ini {
-    width: 72%; height: 72%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3.5px #8a4210;
+    width: 72%; height: 72%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3.5px var(--lc-ink-orange);
     transition: transform 220ms var(--ease-spring), filter 200ms; filter: saturate(.75);
   }
-  .av-ini { display: grid; place-items: center; background: #e6dcee; color: var(--lc-wall); font-weight: 700; font-size: 18px; }
+  .av-ini { display: grid; place-items: center; background: var(--lc-cal-shade); color: var(--lc-wall); font-weight: 700; font-size: 18px; }
   .av:hover img, .av:focus-visible img, .av:hover .av-ini { transform: scale(1.12); filter: saturate(1); }
   .av:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-  .av-fechado { background: none; box-shadow: none; border: 1.5px dashed rgba(251,227,204,.55); margin: 5px; color: #fbe3cc; font-size: 26px; font-weight: 300; }
+  .av-fechado { background: none; box-shadow: none; border: 1.5px dashed rgba(251,227,204,.55); margin: 5px; color: #fbe3cc; font-size: 24px; font-weight: 300; }
   @keyframes acende { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) { .muro li { animation: none !important; } }
-  .linha-t { display: flex; justify-content: space-between; gap: 16px; color: rgba(255,255,255,.5); margin: 14px 0 0; padding-bottom: 48px; font-size: 12.5px; }
+  .linha-t { display: flex; justify-content: space-between; gap: 16px; color: rgba(255,255,255,.5); margin: 14px 0 0; padding-bottom: 48px; font-size: 12px; }
 
   .pagina { padding-block: 72px 96px; }
   .curador { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 40px; align-items: center; padding-bottom: 56px; border-bottom: 1px solid var(--lc-hairline); color: inherit; }
   .curador > img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; transition: transform 300ms var(--ease-spring); }
   .curador:hover > img { transform: scale(1.04); }
   .curador .eyebrow { color: var(--lc-ink-orange); }
-  .curador h2 { font-size: clamp(36px, 4.4vw, 56px); letter-spacing: -.012em; line-height: 1; margin: 8px 0 12px; }
+  .curador h2 { font-size: clamp(40px, 4.4vw, 56px); letter-spacing: -.012em; line-height: 1; margin: 8px 0 12px; }
   .curador p { font-size: 18px; line-height: 1.5; color: var(--dvb-ink-2); margin: 0; max-width: 40em; }
   .curador-n { text-align: right; font-size: 14px; color: var(--fg-meta); }
   .curador-n b { display: block; font-family: var(--font-display); font-size: clamp(56px, 7vw, 96px); line-height: .9; letter-spacing: -.015em; color: var(--dvb-ink); }
@@ -163,21 +163,21 @@ const iniciais = (nome: string) => nome.split(' ').filter(Boolean).slice(0, 2).m
   .item { border-bottom: 1px solid var(--lc-hairline); }
   .item-link { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 0; border-bottom: 0; color: inherit; transition: background 160ms var(--ease-out), padding 220ms var(--ease-out), margin 220ms var(--ease-out); }
   .item-link:hover, .item-link:focus-visible { background: #fff; padding-inline: 12px; margin-inline: -12px; }
-  .foto { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #e6dcee; display: grid; place-items: center; font-weight: 700; color: var(--lc-wall); }
+  .foto { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: var(--lc-cal-shade); display: grid; place-items: center; font-weight: 700; color: var(--lc-wall); }
   .foto img { width: 100%; height: 100%; object-fit: cover; }
   .item-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .item-txt b { font-family: var(--font-display); font-size: 23px; letter-spacing: -.5px; line-height: 1.1; color: var(--dvb-ink); }
+  .item-txt b { font-family: var(--font-display); font-size: 24px; letter-spacing: -.5px; line-height: 1.1; color: var(--dvb-ink); }
   .item-link:hover b { color: var(--lc-ink-orange); }
   .item-txt small { font-size: 14px; line-height: 1.4; color: var(--fg-meta); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .item-n { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--fg-meta); white-space: nowrap; }
+  .item-n { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg-meta); white-space: nowrap; }
   .item-n > span:last-child { margin-left: 2px; }
   .mais { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 48px; }
-  .estado { font-size: 12.5px; color: var(--fg-meta); }
+  .estado { font-size: 12px; color: var(--fg-meta); }
 
   .convite { background: var(--lc-dusk-raised); color: #fff; padding: 96px 0; }
   .convite-grid .btn { flex: none; white-space: nowrap; }
   .convite-grid { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-  .convite h2 { font-size: clamp(36px, 5.4vw, 72px); line-height: 1; letter-spacing: -.012em; color: #fbf7ff; margin: 0 0 18px; }
+  .convite h2 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1; letter-spacing: -.012em; color: #fbf7ff; margin: 0 0 18px; }
   .convite h2 em { font-style: normal; color: var(--lc-peach); }
   .convite .apoio-mono { color: rgba(255,255,255,.74); margin: 0; max-width: 40ch; }
 

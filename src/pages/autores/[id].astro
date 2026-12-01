@@ -101,28 +101,28 @@ const redes = [
 
 <style>
   .cab { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 72px; align-items: center; padding-block: 64px 72px; }
-  .cab h1 { font-size: clamp(44px, 7.4vw, 104px); line-height: .92; letter-spacing: -.0126em; color: #fbf7ff; margin: 20px 0 26px; text-wrap: balance; }
+  .cab h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .92; letter-spacing: -.0126em; color: #fbf7ff; margin: 20px 0 26px; text-wrap: balance; }
   .lead { color: rgba(255,255,255,.76); max-width: 54ch; margin: 0; }
   .redes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .redes .btn-outline { color: #fbf7ff; }
-  .retrato { display: grid; place-items: center; aspect-ratio: 1; border-radius: 3px; background: linear-gradient(to bottom, #d0701d, var(--lc-clay)); box-shadow: 0 40px 60px -30px rgba(0,0,0,.7); }
-  .retrato img { width: 76%; height: 76%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #8a4210; }
+  .retrato { display: grid; place-items: center; aspect-ratio: 1; border-radius: 3px; background: linear-gradient(to bottom, var(--lc-clay-light), var(--lc-clay)); box-shadow: 0 40px 60px -30px var(--lc-shadow-dusk); }
+  .retrato img { width: 76%; height: 76%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--lc-ink-orange); }
 
   .pagina { padding-block: 64px 96px; }
   .ficha { margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px; }
-  .ficha > div { padding-top: 14px; border-top: 1px solid var(--lc-hairline); font-size: 15.5px; line-height: 1.5; color: var(--dvb-ink-2); }
+  .ficha > div { padding-top: 14px; border-top: 1px solid var(--lc-hairline); font-size: 16px; line-height: 1.5; color: var(--dvb-ink-2); }
   .ficha dt { font-size: 12px; font-weight: 600; color: var(--fg-meta); margin-bottom: 4px; }
   .ficha dd { margin: 0; }
   .ficha a { color: var(--lc-ink-orange); border-bottom: 1px solid currentColor; }
-  .titulo-bloco { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.0105em; margin: 56px 0 32px; }
+  .titulo-bloco { font-size: clamp(32px, 3.4vw, 40px); letter-spacing: -.0105em; margin: 56px 0 32px; }
   .grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
   .livros { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 32px; }
   .livro { display: flex; flex-direction: column; gap: 6px; color: inherit; border-bottom: 0; }
   .livro img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px var(--lc-hairline), 0 24px 34px -24px rgba(42,22,64,.5); transition: transform 240ms var(--ease-out); }
   .livro:hover img { transform: translateY(-4px); }
   .livro .mono { font-size: 12px; color: var(--lc-ink-orange); margin-top: 10px; }
-  .livro b { font-family: var(--font-display); font-size: 22px; letter-spacing: -.5px; line-height: 1.1; color: var(--dvb-ink); }
-  .livro small { font-size: 13.5px; color: var(--fg-meta); }
+  .livro b { font-family: var(--font-display); font-size: 20px; letter-spacing: -.5px; line-height: 1.1; color: var(--dvb-ink); }
+  .livro small { font-size: 13px; color: var(--fg-meta); }
 
   @media (max-width: 1000px) {
     .cab { grid-template-columns: 1fr; gap: 36px; padding-block: 40px 48px; }

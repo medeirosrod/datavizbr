@@ -82,23 +82,25 @@ const assunto = encodeURIComponent(`Dado para a série ${serie.data.titulo}`);
 
 <style>
   .cab { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 60px; align-items: center; padding: 56px 0 56px; }
-  .cab h1 { font-size: clamp(48px, 8.4vw, 124px); line-height: .88; letter-spacing: -.0135em; color: #fbf7ff; margin: 20px 0 28px; text-wrap: balance; }
+  .cab h1 { font-size: clamp(48px, 8.4vw, 112px); line-height: .88; letter-spacing: -.0135em; color: #fbf7ff; margin: 20px 0 28px; text-wrap: balance; }
   .cab h1 em { font-style: normal; color: var(--lc-peach); display: block; }
   .lead { color: rgba(255,255,255,.76); max-width: 52ch; margin: 0; }
-  .capa { margin: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 40px 60px -30px rgba(0,0,0,.7); }
+  .capa { margin: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 40px 60px -30px var(--lc-shadow-dusk); }
   .capa img { display: block; width: 100%; height: auto; }
 
   .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .cap { position: relative; min-height: 330px; padding: 22px 24px 24px; border-radius: 3px; display: flex; flex-direction: column; align-items: flex-start; }
   .cap .n { font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: .9; letter-spacing: -.72px; margin-bottom: 18px; }
-  .cap h2 { font-size: 25px; line-height: 1.08; letter-spacing: -.6px; margin: auto 0 0; text-wrap: balance; }
-  .cap-aberto { background: linear-gradient(to bottom, #2a1837, #1d1028); border: 1px solid rgba(255,255,255,.14); color: #fbf7ff; }
+  .cap h2 { font-size: 24px; line-height: 1.08; letter-spacing: -.6px; margin: auto 0 0; text-wrap: balance; }
+  .cap-aberto { background: linear-gradient(to bottom, var(--lc-wall-light), var(--lc-wall-2)); border: 1px solid rgba(255,255,255,.14); color: #fbf7ff; }
   /* A luz do pôr do sol aparece só na borda, ao passar o mouse ou focar: o cartão em si não leva degradê. */
   .cap-aberto { transition: transform 240ms var(--ease-out); }
   .cap-aberto::before { content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: 3px; pointer-events: none;
     background: linear-gradient(135deg, #4b2c80, #8a58ad 30%, #d98aa6 55%, #f6ab72 78%, #e9772a);
+    /* impeccable-disable-next-line design-system-color: máscara usa só o alfa */
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
+            /* impeccable-disable-next-line design-system-color: máscara usa só o alfa */
             mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             mask-composite: exclude;
     opacity: 0; transition: opacity 240ms var(--ease-out); }
@@ -106,10 +108,10 @@ const assunto = encodeURIComponent(`Dado para a série ${serie.data.titulo}`);
   .cap-aberto:hover::before, .cap-aberto:focus-within::before { opacity: 1; }
   .cap-aberto h2, .cap-aberto h2 a { color: #fbf7ff; border-bottom: 0; }
   .cap-fechado h2 { color: rgba(255,255,255,.82); }
-  .cap-aberto p { font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.74); margin: 12px 0 18px; }
+  .cap-aberto p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.74); margin: 12px 0 18px; }
   .cap-fechado { border: 1px dashed rgba(255,255,255,.34); color: rgba(255,255,255,.74); }
   .cap-fechado small { font-size: 13px; font-weight: 500; margin-top: 8px; }
-  .legenda { font-size: 12.5px; color: rgba(255,255,255,.5); margin: 18px 0 0; padding-bottom: 72px; }
+  .legenda { font-size: 12px; color: rgba(255,255,255,.5); margin: 18px 0 0; padding-bottom: 72px; }
 
   .corpo { padding-block: 88px 24px; }
   .sobre { max-width: 720px; font-size: 19px; line-height: 1.65; color: var(--dvb-ink-2); }
@@ -117,7 +119,7 @@ const assunto = encodeURIComponent(`Dado para a série ${serie.data.titulo}`);
   .sobre :global(a) { color: var(--lc-ink-orange); border-bottom: 1px solid currentColor; }
   .regra { list-style: none; margin: 56px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .regra li { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: 2px solid var(--dvb-ink); font-size: 16px; line-height: 1.5; color: var(--dvb-ink-2); }
-  .regra strong { font-family: var(--font-display); font-size: 26px; letter-spacing: -.6px; color: var(--dvb-ink); }
+  .regra strong { font-family: var(--font-display); font-size: 24px; letter-spacing: -.6px; color: var(--dvb-ink); }
   .sugestao { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 32px; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px var(--lc-hairline); }
   .sugestao h2 { font-size: 32px; letter-spacing: -.24px; margin: 0 0 10px; }
   .sugestao p { margin: 0; color: var(--dvb-ink-2); max-width: 56ch; }

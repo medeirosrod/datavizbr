@@ -16,6 +16,11 @@ colors:
   dusk: "#130a1b"
   dusk-raised: "#1c1027"
   wall: "#24142f"
+  wall-light: "#2a1837"
+  wall-shade: "#1d1028"
+  terracotta-clay-light: "#d0701d"
+  shadow-dusk: "rgba(0,0,0,.7)"
+  shadow-dusk-strong: "rgba(0,0,0,.8)"
   charcoal-ink: "#1a0f24"
   slate-ink: "#3a2a48"
   mist-ink: "#6b5d76"
@@ -81,7 +86,38 @@ typography:
     fontSize: "12px"
     fontWeight: 400
     letterSpacing: "0.2px"
+  poster:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "150px"
+  display-large:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "112px"
+  section:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "56px"
+  headline-small:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "48px"
+  title-medium:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "40px"
+  heading:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "32px"
+  subtitle:
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "20px"
+  reading-small:
+    fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "18px"
+  body-small:
+    fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "14px"
+  micro:
+    fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "11px"
 rounded:
+  micro: "1px"
   block: "3px"
   modal: "6px"
   pill: "999px"
@@ -215,13 +251,18 @@ Cada seção tem um painel de azulejo em duas cores, usado como capa da seção 
 **Apoio e dado:** IBM Plex Mono, em dois papéis. Nos textos de apoio grandes (a frase logo abaixo de um título, o subtítulo de um texto) e nos rótulos de dado (datas, contagens, legendas de eixo, o ano gravado no bloco). É a única família mono do site e substitui a Source Code Pro.
 
 ### Hierarchy
-- **Display** (96px, entrelinha 0,93, espaçamento -3,6px): título do topo de página. Um por página. Na home ele vai até 64px, porque divide a primeira tela com o texto mais novo e a parede.
+A escala é fechada: 11, 12, 13, 14, 16, 17, 18, 19, 20, 24, 32, 40, 44, 48, 56, 64, 96, 112 e 150px. Um tamanho novo só entra se for escrito aqui. Títulos fluidos usam `clamp()` com o mínimo e o máximo tirados da escala. Os textos dentro dos gráficos em SVG seguem a escala do próprio desenho.
+
+- **Poster** (150px): título de uma palavra no topo de Arquivo, Séries, Temas e das seções.
+- **Display** (96px, entrelinha 0,93, espaçamento -3,6px): título do topo de página. Um por página. Títulos curtos vão até 112px (Display large). Na home ele vai até 64px, porque divide a primeira tela com o texto mais novo e a parede.
 - **Headline** (64px): título de destaque e de bloco grande.
-- **Title** (44px): título de seção da página.
-- **Card title** (24px): título de texto em cartão e em lista.
+- **Section** (56px) e **Headline small** (48px): título de bloco na home e mínimo do título de topo no celular.
+- **Title** (44px): título de seção da página, com 40px e 32px como degraus menores.
+- **Card title** (24px): título de texto em cartão e em lista. **Subtitle** (20px) nas listas densas.
 - **Lead** (17px, IBM Plex Mono, entrelinha 1,55, espaçamento -0,2px): frase de apoio abaixo de um título e subtítulo de texto. Em coluna de até 62 caracteres, porque a mono é mais larga.
 - **Reading** (19px, entrelinha 1,65): corpo de um texto, em coluna de 720px.
-- **Body** (16px, entrelinha 1,55): texto de interface.
+- **Body** (16px, entrelinha 1,55): texto de interface e campos de formulário (16px evita o zoom automático no iPhone). **Reading small** (18px) no corpo de um texto no celular.
+- **Body small** (14px): metadados, botões e apoio em cartão. **Micro** (11px): rótulo sobre dado.
 - **Label** (13px, peso 600): selo de seção, filtro, botão pequeno.
 - **Mono** (12px, IBM Plex Mono): data, contagem, legenda.
 
@@ -251,17 +292,17 @@ Largura de conteúdo de 1200px, com coluna de leitura de 720px nos textos. Espa�
 A profundidade é pequena e exata.
 
 - **Aresta:** cada abertura tem espessura. A imagem de fundo é deslocada 3,5px para a direita e 4,5px para baixo, e a faixa que sobra mostra a aresta do bloco, mais clara de um lado.
-- **Sombra:** cartões sobre cal usam sombra difusa em roxo (`rgba(42, 22, 64, .4)`), deslocada para baixo. Elementos sobre fundo escuro usam sombra preta translúcida.
+- **Sombra:** cartões sobre cal usam sombra difusa em roxo (`rgba(42, 22, 64, .4)`), deslocada para baixo. Elementos sobre fundo escuro usam sombra preta translúcida (`--lc-shadow-dusk` e `--lc-shadow-dusk-strong`).
 - **Grão:** superfícies escuras recebem um grão fino em `soft-light`. É textura de reboco, quase imperceptível.
 
 ## Shapes
 
-Cantos de 3px em blocos, cartões, botões e campos. 6px só em janela modal. Círculo perfeito para fotos de pessoas. Bordas de 1px em Hairline sobre claro e em branco a 12–16% sobre escuro.
+Cantos de 3px em blocos, cartões, botões, campos, miniaturas e selos. 6px só em janela modal. 1px apenas em traços finos, como as barras do menu. Círculo perfeito para fotos de pessoas. Bordas de 1px em Hairline sobre claro e em branco a 12–16% sobre escuro.
 
 ## Components
 
 ### Parede
-Grade de blocos com uma abertura por texto. Estados de uma abertura: acesa (padrão), apagada (fora do filtro ou da busca), em foco (contorno claro de 2,5px no bloco) e fechada (tracejado com um sinal de mais). Passar o mouse ou focar mostra título, seção (ou série), autor e data; o cartão só aparece nesse momento. No celular, o primeiro toque mostra o cartão e o segundo abre o texto. Toda abertura é alcançável por teclado: a parede é uma única parada de Tab, as setas percorrem as aberturas (Home e End vão às pontas, Esc fecha o cartão) e o link "Pular a parede" aparece com foco.
+Grade de blocos com uma abertura por texto. Estados de uma abertura: acesa (padrão), apagada (fora do filtro ou da busca), em foco (contorno claro de 2,5px no bloco) e fechada (tracejado com um sinal de mais). Passar o mouse ou focar mostra título, seção (ou série), autor e data; o cartão só aparece nesse momento. No celular, o primeiro toque mostra o cartão e o segundo abre o texto; uma frase acima da parede avisa isso antes do primeiro toque. Toda abertura é alcançável por teclado: a parede é uma única parada de Tab, as setas percorrem as aberturas (Home e End vão às pontas, Esc fecha o cartão) e o link "Pular a parede" aparece com foco.
 
 ### Topo da home
 Título, contagem do acervo e, ao lado, o texto mais novo (capa, título, série ou seção e data). Abaixo, a frase com os filtros e a parede. Os filtros são as quatro seções mais cada série que é a própria categoria; a soma das contagens fecha com o total do acervo.
@@ -276,7 +317,7 @@ Forma de 18px seguida do nome da seção em Label. Cores na tabela de Section Pa
 Padrão em xadrez das formas de uma seção. Usado no topo da página de seção, no cartão da seção em "Navegue pelo acervo" e como capa padrão.
 
 ### Muro de autores
-Blocos em Terracotta Clay com abertura circular e a foto da pessoa por trás, com saturação reduzida a 70%. Blocos fechados no fim convidam quem ainda vai escrever.
+Blocos em Terracotta Clay (com a borda de cima um pouco mais clara) com abertura circular, a foto da pessoa por trás, com saturação reduzida a 70%, e o nome em Dusk logo abaixo, sempre visível. 8 colunas no desktop, 6 em telas médias, 4 no celular e 3 abaixo de 360px. Blocos fechados no fim convidam quem ainda vai escrever.
 
 ### Véu
 Faixa de blocos de argila na borda direita de uma capa em destaque. A imagem continua visível pelas aberturas.

@@ -51,10 +51,15 @@
   --lc-dusk-raised: #1c1027;
   --lc-wall:        #24142f;
   --lc-wall-2:      #1d1028;
+  --lc-wall-light:  #2a1837;
   --lc-cal:         #f6f2f8;
   --lc-cal-shade:   #ebe4f0;
   --lc-hairline:    #ddd3e5;
   --lc-clay:        #c8651a;
+  --lc-clay-light:  #d0701d;
+  /* sombras sobre fundo escuro */
+  --lc-shadow-dusk:        rgba(0,0,0,.7);
+  --lc-shadow-dusk-strong: rgba(0,0,0,.8);
   --lc-ink-orange:  #7a3a08;
   --lc-peach:       #f4b07a;
   --lc-peach-tint:  #fbe3cc;
@@ -121,7 +126,7 @@
 
   /* RAIOS */
   --radius-micro:       1px;
-  --radius-standard:    4px;
+  --radius-standard:    3px;
   --radius-comfortable: 5px;
   --radius-relaxed:     6px;
   --radius-large:       8px;

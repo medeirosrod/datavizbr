@@ -47,10 +47,10 @@ const ano = new Date(publicado_em).getUTCFullYear();
   .cartao:hover .cartao-capa { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--lc-hairline), 0 24px 34px -24px rgba(42,22,64,.5); }
   .cartao:hover .cartao-capa :global(img) { transform: scale(1.04); }
   .cartao-corpo { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
-  .cartao-titulo { font-size: 23px; line-height: 1.14; letter-spacing: -.5px; text-wrap: balance; }
+  .cartao-titulo { font-size: 24px; line-height: 1.14; letter-spacing: -.5px; text-wrap: balance; }
   .cartao-titulo a { color: var(--fg-heading); border-bottom: 0; }
   .cartao-titulo a:hover { color: var(--lc-ink-orange); }
-  .cartao-meta { font-size: 13.5px; color: var(--fg-meta); margin: 0; }
+  .cartao-meta { font-size: 13px; color: var(--fg-meta); margin: 0; }
   @keyframes sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .cartao { animation: none; } .cartao-capa, .cartao-capa :global(img) { transition: none; } }
 </style>
