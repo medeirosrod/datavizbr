@@ -172,13 +172,13 @@ const variantes = [layout(20, 'larga'), layout(8, 'estreita')];
   .dica {
     position: absolute; z-index: 4; width: 300px;
     display: grid; grid-template-columns: 84px 1fr; gap: 6px 14px; align-items: center;
-    padding: 10px; background: #fbf7ff; border-radius: 4px;
-    box-shadow: 0 24px 50px -18px rgba(0,0,0,.8);
+    padding: 10px; background: #fbf7ff; border-radius: 3px;
+    box-shadow: 0 24px 50px -18px var(--lc-shadow-dusk-strong);
     pointer-events: none;
     animation: sobe 180ms var(--ease-out);
   }
   .dica[hidden] { display: none; }
-  .dica-capa { width: 84px; height: 64px; object-fit: cover; border-radius: 2px; background: var(--lc-cal-shade); }
+  .dica-capa { width: 84px; height: 64px; object-fit: cover; border-radius: 3px; background: var(--lc-cal-shade); }
   .dica-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .dica-secao { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
   .dica-titulo { font-family: var(--font-display); font-size: 17px; line-height: 1.1; letter-spacing: -.3px; color: var(--dvb-ink); }
