@@ -61,6 +61,8 @@ const variantes = [layout(20, 'larga'), layout(8, 'estreita')];
     <svg
       class={`parede-svg parede-${v.tag}`}
       viewBox={`0 0 ${v.W} ${v.H}`}
+      data-colunas={v.cols}
+      style={`--total:${total}`}
       role="group"
       aria-label={`Acervo do datavizbr: ${itens.length} textos em ordem de publicação`}
     >
@@ -150,7 +152,8 @@ const variantes = [layout(20, 'larga'), layout(8, 'estreita')];
     transform-origin: center;
     transition: transform 220ms var(--ease-spring), opacity 200ms var(--ease-out);
     animation: acende 520ms var(--ease-out) backwards;
-    animation-delay: calc(var(--i) * 26ms + 260ms);
+    /* a sequência inteira cabe em 600ms, qualquer que seja o tamanho do acervo */
+    animation-delay: calc(var(--i) * 600ms / var(--total) + 260ms);
   }
   .ab .sol { animation: respira 9s ease-in-out infinite alternate; }
   .ab:hover .lit, .ab:focus-visible .lit, .ab.ativo .lit { transform: scale(1.12); }
@@ -190,6 +193,8 @@ const variantes = [layout(20, 'larga'), layout(8, 'estreita')];
   @media (max-width: 760px) {
     .parede-larga { display: none; }
     .parede-estreita { display: block; }
+    /* Quase de borda a borda: cada abertura passa de 39px para 45px de toque em 375px */
+    .parede-svs { margin-inline: calc(8px - var(--padding-x)); }
     .dica { position: static; width: auto; margin-top: 14px; pointer-events: auto; grid-template-columns: 72px 1fr auto; }
     .dica-capa { width: 72px; height: 54px; }
     .dica-ler {

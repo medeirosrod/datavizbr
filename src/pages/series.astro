@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import CapaSerie from '../components/series/CapaSerie.astro';
 import { getPostsPorSerie, getSeries } from '../lib/data';
 
 const todas = (await getSeries()).sort(
@@ -28,7 +29,9 @@ const mesAno = (d: Date) =>
       <section class="bloco" aria-labelledby={`s-${serie.id}`}>
         <div class="bloco-topo">
           <a class="capa" href={`/series/${serie.id}`} tabindex="-1" aria-hidden="true">
-            {serie.data.capa && <Image src={serie.data.capa} alt="" width={1200} />}
+            <CapaSerie id={serie.id}>
+              {serie.data.capa && <Image src={serie.data.capa} alt="" width={1200} />}
+            </CapaSerie>
           </a>
           <div class="info">
             <span class="eyebrow">

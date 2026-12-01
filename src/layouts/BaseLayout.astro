@@ -165,7 +165,7 @@ const ogImageURL = new URL(ogImage, SITE.url);
         </div>
 
         <div class="footer-col">
-          <h4>Conteúdo</h4>
+          <h2>Conteúdo</h2>
           <ul>
             <li><a href="/bastidores">Bastidores</a></li>
             <li><a href="/panorama">Panorama</a></li>
@@ -176,7 +176,7 @@ const ogImageURL = new URL(ogImage, SITE.url);
         </div>
 
         <div class="footer-col">
-          <h4>Sobre</h4>
+          <h2>Sobre</h2>
           <ul>
             {NAV_RODAPE.map((item) => (
               <li><a href={item.url}>{item.texto}</a></li>
@@ -185,7 +185,7 @@ const ogImageURL = new URL(ogImage, SITE.url);
         </div>
 
         <div class="footer-col">
-          <h4>Publicações</h4>
+          <h2>Publicações</h2>
           <ul>
             <li><a href="/livros">Livros</a></li>
             <li><a href="/livros/dataviz-em-perspectiva">Dataviz em perspectiva</a></li>
@@ -404,8 +404,9 @@ const ogImageURL = new URL(ogImage, SITE.url);
     border-bottom: none;
   }
   .footer-rede-link:hover { color: var(--fg-accent); }
-  .footer-col h4 {
+  .footer-col h2 {
     font-size: var(--fs-micro);
+    line-height: var(--lh-h4);
     font-weight: 700;
     color: var(--fg-heading);
     text-transform: uppercase;
@@ -446,8 +447,14 @@ const ogImageURL = new URL(ogImage, SITE.url);
   /* RESPONSIVO */
   @media (max-width: 768px) {
     .nav-links { display: none; }
-    .nav-cta { display: none; }
-    .nav-toggle { display: flex; }
+    /* Newsletter continua no topo; os ícones têm 44px de toque e encostam mais na borda
+       para o desenho ficar alinhado ao conteúdo. 7px + 44px + 7px + fio = os 59px do menu. */
+    .nav-inner { gap: 0; padding-block: 7px; padding-right: 20px; }
+    .nav-logo-link { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+    .nav-logo { height: 18px; }
+    .nav-cta { min-height: 40px; margin: 0 4px 0 8px; padding-inline: 10px; }
+    .search-trigger, .nav-toggle { width: 44px; height: 44px; }
+    .nav-toggle { display: flex; align-items: center; justify-content: center; margin-left: 0; }
     .nav-mobile { display: block; pointer-events: none; }
     .nav-mobile.open { pointer-events: auto; }
 
@@ -456,5 +463,9 @@ const ogImageURL = new URL(ogImage, SITE.url);
   }
   @media (max-width: 480px) {
     .footer-inner { grid-template-columns: 1fr; }
+  }
+  /* Em telas muito estreitas o botão não cabe: a Newsletter fica no menu */
+  @media (max-width: 350px) {
+    .nav-cta { display: none; }
   }
 </style>

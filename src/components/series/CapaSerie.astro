@@ -1,0 +1,15 @@
+---
+// Capa de uma série: a de "Nordeste em dados" é desenhada pelo site; as demais são a
+// imagem que a página passa no slot (que assim mantém os estilos da própria página).
+import MapaNordeste from './MapaNordeste.astro';
+
+interface Props {
+  id: string;
+  /** Descrição para leitor de tela, onde a capa não é só decorativa. */
+  rotulo?: string;
+}
+
+const { id, rotulo } = Astro.props;
+---
+
+{id === 'nordeste-em-dados' ? <MapaNordeste rotulo={rotulo} /> : <slot />}
